@@ -1,22 +1,16 @@
-export {
-  registerOperatorEntity,
-  renderGovernanceDecision,
-  submitTenderParticipation,
-  updateTaxRegistrationStatus,
-  verifyUnreliableSupplierStatus,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ComplianceObligation,
-  GovernanceDecision,
-  OperatorEntity,
-  ProcurementTender,
-  TaxRegistrationRecord,
-  UnreliableSupplierEntry,
+  RepositoryAnchor,
+  Iso3166AzeConceptNode,
+  Iso3166AzeCrosswalkEdge,
+  Iso3166AzeReceipt,
+  Iso3166AzeSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
