@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace verifyUnreliableSupplierStatus {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,44 +53,32 @@ export namespace verifyUnreliableSupplierStatus {
       nullable: false;
       type: 'string';
     };
-    isCurrentlyListed: {
-      displayName: 'IsCurrentlyListed';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    listingDate: {
-      displayName: 'ListingDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    listingReason: {
-      displayName: 'ListingReason';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    operatorId: {
-      displayName: 'OperatorId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    registryEntryId: {
-      displayName: 'RegistryEntryId';
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    removalDate: {
-      displayName: 'RemovalDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    supplierVvgCode: {
-      displayName: 'SupplierVvgCode';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,9 +98,15 @@ export namespace verifyUnreliableSupplierStatus {
   };
 
   /**
-   * Independently recompute whether an operator matches any entry in the etibarsız təchizatçılar reyestri rather than trusting self-reported status.
+   * Confirm ISO3166-AZE scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +115,15 @@ export namespace verifyUnreliableSupplierStatus {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCurrentlyListed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly listingDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly listingReason?: ActionParam.PrimitiveType<'string'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly operatorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly registryEntryId: ActionParam.PrimitiveType<'string'>;
-
-    readonly removalDate: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly supplierVvgCode: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace verifyUnreliableSupplierStatus {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Independently recompute whether an operator matches any entry in the etibarsız təchizatçılar reyestri rather than trusting self-reported status.
+     * Confirm ISO3166-AZE scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: verifyUnreliableSupplierStatus.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<verifyUnreliableSupplierStatus.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Independently recompute whether an operator matches any entry in the etibarsız təchizatçılar reyestri rather than trusting self-reported status.
+ * Confirm ISO3166-AZE scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCurrentlyListed]
- * @param {ActionParam.PrimitiveType<"timestamp">} listingDate
- * @param {ActionParam.PrimitiveType<"string">} [listingReason]
- * @param {ActionParam.PrimitiveType<"string">} [operatorId]
- * @param {ActionParam.PrimitiveType<"string">} registryEntryId
- * @param {ActionParam.PrimitiveType<"timestamp">} removalDate
- * @param {ActionParam.PrimitiveType<"string">} supplierVvgCode
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface verifyUnreliableSupplierStatus extends ActionDefinition<verifyUnreliableSupplierStatus.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'verifyUnreliableSupplierStatus';
-    description: 'Independently recompute whether an operator matches any entry in the etibarsız təchizatçılar reyestri rather than trusting self-reported status.';
-    displayName: 'Verify Unreliable Supplier Status';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISO3166-AZE scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      UnreliableSupplierEntry: {
+      Iso3166AzeSchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: verifyUnreliableSupplierStatus.ParamsDefinition;
-    rid: 'ri.action.verify-unreliable-supplier-status';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'verify-unreliable-supplier-status';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: verifyUnreliableSupplierStatus.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'verifyUnreliableSupplierStatus';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'verify-unreliable-supplier-status';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const verifyUnreliableSupplierStatus: verifyUnreliableSupplierStatus = {
-  apiName: 'verifyUnreliableSupplierStatus',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'verify-unreliable-supplier-status',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
